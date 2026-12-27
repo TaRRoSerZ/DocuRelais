@@ -29,6 +29,16 @@ Content-Type: application/json
   "destination": "lena@mail.be"
 }
 
+### Invalid email
+POST http://localhost:8080/recipients
+Content-Type: application/json
+
+{
+  "name": "Lena",
+  "channel": "EMAIL",
+  "destination": "not-an-email"
+}
+
 ### Find the recipient (200)
 GET http://localhost:8080/recipients/{{recipientId}}
 
