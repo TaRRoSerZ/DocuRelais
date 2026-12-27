@@ -48,6 +48,16 @@ class RecipientServiceTest {
         verify(repository).save(created);
     }
 
+    @Test
+    void shouldAcceptEmailContainingLetterS() {
+        Recipient created = service.create("Sophie", ChannelType.EMAIL, "sophie@gmail.com");
+        assertEquals("Sophie", created.name());
+        assertEquals(ChannelType.EMAIL, created.channel());
+        assertEquals("sophie@gmail.com", created.destination());
+        assertNotNull(created.id());
+
+        verify(repository).save(created);
+    }
 
     @Test
     void shouldRejectInvalidEmail() {
