@@ -10,8 +10,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 class RecipientServiceTest {
@@ -37,6 +36,14 @@ class RecipientServiceTest {
         assertNotNull(created.id());
 
         verify(repository).save(created);
+    }
+
+
+    @Test
+    void shouldRejectInvalidEmail() {
+        assertThrows(InvalidDestinationException.class,
+                () -> service.create("Lena", ChannelType.EMAIL, "blabla@@fr.be"));
+        verify(repository, never()).save(any());
     }
 
 }
