@@ -10,6 +10,25 @@ Content-Type: application/json
 
 > {% client.global.set("recipientId", response.body.id); %}
 
+### Empty Name
+POST http://localhost:8080/recipients
+Content-Type: application/json
+
+{
+  "name": "",
+  "channel": "EMAIL",
+  "destination": "lena@mail.be"
+}
+
+### Missing Channel
+POST http://localhost:8080/recipients
+Content-Type: application/json
+
+{
+  "name": "Lena",
+  "destination": "lena@mail.be"
+}
+
 ### Find the recipient (200)
 GET http://localhost:8080/recipients/{{recipientId}}
 
