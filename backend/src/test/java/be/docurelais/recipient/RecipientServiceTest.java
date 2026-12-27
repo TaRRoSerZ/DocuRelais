@@ -28,7 +28,7 @@ class RecipientServiceTest {
     }
 
     @Test
-    void shouldCreateRecipient() {
+    void shouldCreateRecipientWithEmail() {
         Recipient created = service.create("Lena", ChannelType.EMAIL, "lena@gmail.com");
         assertEquals("Lena", created.name());
         assertEquals(ChannelType.EMAIL, created.channel());
@@ -38,11 +38,28 @@ class RecipientServiceTest {
         verify(repository).save(created);
     }
 
+    @Test
+    void shouldCreateRecipientWithPeppolId() {
+        Recipient created = service.create("Lena", ChannelType.PEPPOL, "0208:0123456789");
+        assertEquals("Lena", created.name());
+        assertEquals(ChannelType.PEPPOL, created.channel());
+        assertEquals("0208:0123456789", created.destination());
+
+        verify(repository).save(created);
+    }
+
 
     @Test
     void shouldRejectInvalidEmail() {
         assertThrows(InvalidDestinationException.class,
                 () -> service.create("Lena", ChannelType.EMAIL, "blabla@@fr.be"));
+        verify(repository, never()).save(any());
+    }
+
+    @Test
+    void shouldRejectInvalidPeppolId() {
+        assertThrows(InvalidDestinationException.class,
+                () -> service.create("Lena", ChannelType.PEPPOL, "abcd"));
         verify(repository, never()).save(any());
     }
 

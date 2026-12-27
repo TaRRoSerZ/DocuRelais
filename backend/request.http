@@ -1,4 +1,4 @@
-### Create a recipient (201)
+### Create a recipient with Email (201)
 POST http://localhost:8080/recipients
 Content-Type: application/json
 
@@ -8,7 +8,19 @@ Content-Type: application/json
   "destination": "lena@mail.be"
 }
 
-> {% client.global.set("recipientId", response.body.id); %}
+> {% client.global.set("recipientWithEmailId", response.body.id); %}
+
+### Create a recipient with Peppol (201)
+POST http://localhost:8080/recipients
+Content-Type: application/json
+
+{
+  "name": "Lena",
+  "channel": "PEPPOL",
+  "destination": "0208:0123456789"
+}
+
+> {% client.global.set("recipientWithPeppolId", response.body.id); %}
 
 ### Empty Name
 POST http://localhost:8080/recipients
@@ -39,8 +51,21 @@ Content-Type: application/json
   "destination": "not-an-email"
 }
 
-### Find the recipient (200)
-GET http://localhost:8080/recipients/{{recipientId}}
+### Invalid Peppol Id
+POST http://localhost:8080/recipients
+Content-Type: application/json
+
+{
+  "name": "Lena",
+  "channel": "PEPPOL",
+  "destination": "abcd"
+}
+
+### Find the recipient with an email (200)
+GET http://localhost:8080/recipients/{{recipientWithEmailId}}
+
+### Find the recipient with a peppol id (200)
+GET http://localhost:8080/recipients/{{recipientWithPeppolId}}
 
 ### Unknown recipient (404)
 GET http://localhost:8080/recipients/11111111-1111-1111-1111-111111111111
