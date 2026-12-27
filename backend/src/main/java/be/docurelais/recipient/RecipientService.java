@@ -19,7 +19,7 @@ public class RecipientService {
             throw new InvalidDestinationException("Invalid email address: " + destination);
         }
 
-        if ( channel == ChannelType.PEPPOL && !isValidPeppolId(destination)) {
+        if (channel == ChannelType.PEPPOL && !isValidPeppolId(destination)) {
             throw new InvalidDestinationException("Invalid peppol id: " + destination);
         }
 
