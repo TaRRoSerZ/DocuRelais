@@ -1,5 +1,6 @@
 package be.docurelais.recipient;
 
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -18,7 +19,7 @@ public class RecipientController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Recipient create(@RequestBody CreateRecipientRequest request) {
+    public Recipient create(@Valid @RequestBody CreateRecipientRequest request) {
         return service.create(request.name(), request.channel(), request.destination());
     }
 
