@@ -1,6 +1,5 @@
 package be.docurelais.recipient;
 
-import ch.qos.logback.core.joran.util.ParentTag_Tag_Class_Tuple;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.annotation.ExceptionHandler;
