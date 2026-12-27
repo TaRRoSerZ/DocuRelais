@@ -11,10 +11,10 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class InMemoryRecipientRepositoryTest {
     @Test
     void shouldFindRecipientById() {
-        InMemoryRecipientRepository recipients = new InMemoryRecipientRepository();
+        InMemoryRecipientRepository repository = new InMemoryRecipientRepository();
         Recipient lena = new Recipient(UUID.randomUUID(), "Lena", "lena@gmail.com", ChannelType.EMAIL);
-        recipients.save(lena);
-        Optional<Recipient> searchByIdResult = recipients.findById(lena.id());
+        repository.save(lena);
+        Optional<Recipient> searchByIdResult = repository.findById(lena.id());
         assertEquals(Optional.of(lena), searchByIdResult);
     }
     @Test
