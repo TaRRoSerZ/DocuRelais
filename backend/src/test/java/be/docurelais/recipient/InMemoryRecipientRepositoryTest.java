@@ -18,9 +18,9 @@ class InMemoryRecipientRepositoryTest {
         assertEquals(Optional.of(lena), searchByIdResult);
     }
     @Test
-    void shouldFindEmptyBoxForUnknownRecipientId() {
-        InMemoryRecipientRepository recipients = new InMemoryRecipientRepository();
-        Optional<Recipient> searchByIdResult = recipients.findById(UUID.randomUUID());
+    void shouldReturnEmptyWhenIdIsUnknown() {
+        InMemoryRecipientRepository repository = new InMemoryRecipientRepository();
+        Optional<Recipient> searchByIdResult = repository.findById(UUID.randomUUID());
         assertTrue(searchByIdResult.isEmpty());
     }
 
