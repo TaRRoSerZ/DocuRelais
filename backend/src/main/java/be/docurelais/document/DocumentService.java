@@ -20,7 +20,7 @@ public class DocumentService {
 
     public Document upload(UUID recipientId, String fileName, byte[] content) {
         if (recipients.findById(recipientId).isEmpty()) {
-            throw new RecipientNotFoundException("Cet utilisateur n'existe pas");
+            throw new RecipientNotFoundException("Recipient not found: " + recipientId);
         }
 
         Document document = new Document(UUID.randomUUID(), recipientId, fileName, DocumentStatus.PENDING, Instant.now());
