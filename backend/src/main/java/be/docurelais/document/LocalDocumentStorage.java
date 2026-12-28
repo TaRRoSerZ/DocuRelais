@@ -1,6 +1,5 @@
 package be.docurelais.document;
 
-import javax.swing.*;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
