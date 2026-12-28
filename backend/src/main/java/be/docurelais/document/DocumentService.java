@@ -1,10 +1,12 @@
 package be.docurelais.document;
 
 import be.docurelais.recipient.RecipientRepository;
+import org.springframework.stereotype.Service;
 
 import java.time.Instant;
 import java.util.UUID;
 
+@Service
 public class DocumentService {
     private final DocumentStorage storage;
     private final DocumentRepository repository;
