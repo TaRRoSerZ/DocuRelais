@@ -7,6 +7,9 @@ import java.nio.file.Path;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
 
 public class LocalDocumentStorageTest {
     @TempDir
@@ -23,5 +26,19 @@ public class LocalDocumentStorageTest {
 
         assertArrayEquals(content, storedContent);
 
+    }
+
+    @Test
+    void shouldStoreAndSaveUploadedDocument() {
+        DocumentStorage storage = mock(DocumentStorage.class);
+        DocumentRepository repository = mock(DocumentRepository.class);
+        DocumentService service = new DocumentService(storage, repository);
+        byte[] content = "hello".getBytes();
+
+        Document document = service.upload(UUID.randomUUID(), "invoice.pdf", content);
+
+        assertEquals(DocumentStatus.PENDING, document.status());
+        verify(storage).store(document.id(), content);
+        verify(repository).save(document);
     }
 }
