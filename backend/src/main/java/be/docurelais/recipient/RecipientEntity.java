@@ -10,6 +10,7 @@ public class RecipientEntity {
     @Id
     private UUID id;
 
+    @Column(nullable = false)
     private String name;
 
     private String destination;
