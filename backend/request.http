@@ -69,3 +69,19 @@ GET http://localhost:8080/recipients/{{recipientWithPeppolId}}
 
 ### Unknown recipient (404)
 GET http://localhost:8080/recipients/11111111-1111-1111-1111-111111111111
+
+
+### Upload a document
+POST http://localhost:8080/documents
+Content-Type: multipart/form-data; boundary=boundary
+
+--boundary
+Content-Disposition: form-data; name="recipientId"
+
+{{recipientWithEmailId}}
+--boundary
+Content-Disposition: form-data; name="file"; filename="invoice.pdf"
+Content-Type: application/pdf
+
+< ./sample.pdf
+--boundary--
