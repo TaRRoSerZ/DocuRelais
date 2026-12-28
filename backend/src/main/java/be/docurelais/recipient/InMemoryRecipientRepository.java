@@ -7,7 +7,6 @@ import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
-@Repository
 public class InMemoryRecipientRepository implements RecipientRepository {
     private final Map<UUID, Recipient> recipients = new ConcurrentHashMap<>();
 
